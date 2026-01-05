@@ -62,19 +62,17 @@ if st.button("🔍 Analyze Sentiment"):
     counts = df["Predicted_Sentiment"].value_counts()
 
     col1, col2, col3 = st.columns(3)
-
     col1.metric("😊 Positive Tweets", counts.get("POSITIVE", 0))
     col2.metric("😠 Negative Tweets", counts.get("NEGATIVE", 0))
     col3.metric("📦 Total Tweets", len(df))
 
-    # ---------------- CHART ----------------
+    # ---------------- BAR CHART ----------------
     st.subheader("📈 Sentiment Distribution")
 
     fig, ax = plt.subplots()
     ax.bar(counts.index, counts.values)
     ax.set_xlabel("Sentiment")
     ax.set_ylabel("Number of Tweets")
-
     st.pyplot(fig)
 
     # ---------------- DOWNLOAD RESULT ----------------
